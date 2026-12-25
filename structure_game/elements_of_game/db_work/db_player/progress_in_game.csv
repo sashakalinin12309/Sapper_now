@@ -1,0 +1,15 @@
+name,meaning
+color_window,lightgrey
+color_minefield,grey
+color_buttons,lightgrey
+record9x9,14.1
+record15x15,None
+record21x21,None
+size_field,9
+money,16
+counter_all_games,6
+counter_win_games,3
+counter_lose_games,3
+color_flag,red
+win_to_prize,1
+chosen_prize,capybara
