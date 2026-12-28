@@ -23,14 +23,13 @@ class Field():
     """
     
     def __init__(self, window: tk.Tk, color: str, timer):
-
-        self.field = tk.Canvas(master=window, bg=color, highlightthickness = 0)  # Само поле.
+        self.field = tk.Canvas(master=window, bg=color, highlightthickness=0)  # Само поле.
         minefield = create_minefield(9)  # Матрица с бомбами и цифрами.
         
         for i in range(size):
-            row = []  # По х все ячейки. ючаьцищдйифуьмикцчцнйдф
+            row = []  # По х все ячейки.
             for j in range(size):
-                # Здесь уже по у. фюрубядюёйтчфдшбдетачедсвгчщаыя
+                # Здесь уже по у.
                 btn = Cells(master=self.field, 
                             color=color_cells if color_cells != "random" else Actions.random_color(), 
                             row=i, 
@@ -38,11 +37,10 @@ class Field():
                             color_field=color, 
                             matrix_with_meanings=minefield,
                             timer=timer)
-                btn.grid()  # На поле размещаем. Мяв, хрень какая-то...цеьиёючгьхёщтшзчееёд
+                btn.grid()  # На поле размещаем.
                 row.append(btn)  # Параллельно оставляем ссылку на виджет (удалять потом же).
 
             list_with_cells.append(row)  # Добавляем строки, создавая таким образом матрицу из виджетов.
-
 
     def place(self):
         # Просто размещаем.

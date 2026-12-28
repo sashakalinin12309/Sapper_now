@@ -20,9 +20,7 @@ from structure_game.elements_of_game.actions import Actions
 import structure_game.elements_of_game.configs as configs
 
 class SappersMenu():
-
     """Создание игрового меню с многим функциями."""
-
     # Удобная работа с файлами.
     TRANSLATE_FOR_FILE = {
         "Окно": "window",
@@ -30,7 +28,6 @@ class SappersMenu():
         "Ячейки": "cells",
         "Флажки": "flag",
     }
-
     # Словарь с цветами пригодится при создании магазина.
     # Если коротко - это все возможные для выбора цвета. 
     DICT_COLORS = {
@@ -50,7 +47,6 @@ class SappersMenu():
     }
 
     def __init__(self, restart_button, field, timer, label_money: tk.Label):
-
         self.game_menu = tk.Menu()
         self.restart_button = restart_button  # Кнопка рестарта. От неё возьмём функцию перезапуска игры.
         self.field = field  # Поле, на котором размещаются ячейки. Пригодится как аргумент при перезапуске.
@@ -77,17 +73,14 @@ class SappersMenu():
         # использоваться вышеперечисленные списки. 
         for i in range(len(values_of_the_value)):
             for j in range(len(values_of_the_value[i])):
-                
                 place = values_of_the_value[i][j]  # Краткое описание, на каком мы этапе произодства меню.
 
                 if values[i] == "Магазин":  # Создание блока "Магазин" отличается наличием подблоков у самих подблоков.
-
                     colors_menu = tk.Menu(tearoff=False)  # Создание меню для подблоков.
                     index = 1  # Нумерация элементов подменю. Понадобится при дальнейшем 
                     # изменении (т. е. покупке) элементов этого подменю.
 
                     if place != "Флажки":  # У флажков нет некоторых цветов, поэтому их рассматриваем отдельно.
-                        
                         # Создание первой строки, информирующей о платности цветов.
                         colors_menu.add_cascade(label="Платно (за игровую валюту)", state="disabled")
                         colors_menu.add_separator()
@@ -98,13 +91,9 @@ class SappersMenu():
                         # Красный  # первый цвет
 
                         for color in self.DICT_COLORS:  # Все возможные цвета перебираем.
-
                             index += 1  # Ведём нумерацию.
-                            
                             if color == "lightgrey": 
-
                                 if place == "Ячейки":  # У ячеек есть доп. цвет - random.
-                                    
                                     # Просто дополнительно создаём цвет random.
                                     colors_menu.add_command(
                                         label="Случайный_цвет_у_всех_ячеек", 
@@ -164,7 +153,6 @@ class SappersMenu():
                         for color in self.DICT_COLORS:
                             # Берём только те цвета, которые подходят к имеющимся флажкам.
                             if color in ["aqua", "blue", "green", "orange", "pink", "violet", "yellow"]:
-                                
                                 index += 1  # Продолжаем вести нумерацию.
 
                                 # Создаём подблок.
@@ -191,7 +179,6 @@ class SappersMenu():
                             command=partial(self.schema_shop, 'red', self.TRANSLATE_FOR_FILE[place], 25, colors_menu, index),
                             accelerator="Приобретено"
                         )
-                    
                     # Создаём один из элементов магазина, где указано место,
                     # которое будем изменять.  
                     settings_menu.add_cascade(
@@ -227,7 +214,6 @@ class SappersMenu():
                         "Кошечки": "cats",
                         "Лисички": "fox"
                         }
-                    
                     prize_menu = tk.Menu(tearoff=False)  # Подменю в подменю... Да...
                     ind = 0  # Здесь также будем нумеровать элементы, чтобы потом изменять нужные.
                     for el in labels_step:  # Переборка всех именований.
@@ -255,7 +241,6 @@ class SappersMenu():
                         )
                         ind += 1
                     
-                    
                     # В итоге мы должны занести это подменю в... 
                     # более масштабное подменю? Да, странно звучит. Это хорошо
                     # видно в самой игре =) 
@@ -267,7 +252,6 @@ class SappersMenu():
                     functions_prize.add_cascade(
                         label="Животное в качестве приза", menu=animal_menu
                     )
-                    
                     # А вот это уже будет там, где и политика конфиденциальности и другое.
                     settings_menu.add_cascade(
                         label=place, menu=functions_prize
@@ -283,13 +267,11 @@ class SappersMenu():
 
             settings_menu = tk.Menu(tearoff=False)  # Создаём новое подменю для следующих блоков.
 
-
     def show(self, root: tk.Tk):
         """Функция, которая отображает меню на главном окне root."""
         root['menu'] = self.game_menu
 
     def change_animal(self, menu_for_change: tk.Menu, index: int, new_animal: str):
-
         """
         Функция меняет животное при получении приза в виде картинки.
 
@@ -307,9 +289,7 @@ class SappersMenu():
                 accelerator="Выбрано" if i == index else "",
             )
 
-
     def change_step_for_prize(self, menu_for_change: tk.Menu, index: int, new_step: str):
-
         """
         Функция меняет кол-во побед для получения приза в виде картинки.
 
@@ -318,7 +298,6 @@ class SappersMenu():
         - index - номер выбранного элемента в меню;
         - new_step - выбранное кол-во побед (типо шаг).
         """
-
         # Заменяем значение и в базе данных, и в конфигурационном файле.
         replace_files.replace_ProgressInGame({"win_to_prize": new_step})
         configs.step_for_prize = new_step
@@ -328,11 +307,8 @@ class SappersMenu():
                 index=i, 
                 accelerator="Выбрано" if i == index else "")
 
-
     def show_record(self, size_record: Literal["9x9", "15x15", "21x21"]):
-
         """Функция с помощью оконного сообщения показывает рекорд в режиме size_record."""
-
         # Переделываем название режима для поиска его в бд.
         search_mode = {"9x9": "record9x9", "15x15": "record15x15", "21x21": "record21x21"}[size_record]
         time = read_file.search_ProgressInGame(search_mode)  # Затем узнаём время.
@@ -342,16 +318,13 @@ class SappersMenu():
             title="Информация о рекорде...",
             message=f"Рекорд в режиме {size_record} в сек - {time}")
         
-
     def get_info_with_last_games(self):
-
         """
         Функция выодит на диалоговом окне информация о количестве игр:
         - вообще законченных;
         - выигранных;
         - проигранных.
         """
-
         all_, win, lose = [read_file.search_ProgressInGame(meaning) for meaning in ['counter_all_games', 'counter_win_games', 'counter_lose_games',]]
         
         messagebox.showinfo(
@@ -361,34 +334,27 @@ class SappersMenu():
                     f"Количество игр с поражением 🪦🥀: {lose}"
         )
 
-
     def get_rules(self):
-
         """
         Функция при согласии пользователя переводит его на сайт Википедии.\n
         Там есть информация о правилах.
         """
-
         if messagebox.askquestion(
             title="Есть правила в сапере?",
             message="Сейчас перенаправишься на сайт Википедии.\n Там есть правила...",
             detail="Перевести?") == "yes":
             open_new("https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BF%D1%91%D1%80_(%D0%B8%D0%B3%D1%80%D0%B0)")
 
-
     def change_size(self, new_size):
-
         """
         Функция изменяет размер игрового поля на new_size.\n
         Также оно изменяет само поле под установленный размер.
         """
-        
         configs.size = new_size  # Изменяем размер в рамках конфигурационных файлов.
         self.restart_button.restart(self.field, timer=self.timer)  # Запускаем функцию по изменению поля.
 
     # 25.11.2025 23:55 Я задолбался писать эти комментарии. Чисто живу на музыке из радио.
     def schema_shop(self, color: str, place: str, price: int, menu: tk.Menu, index_for_change: int, widget: tk.Tk | tk.Canvas = None, label_money: tk.Label = None):
-        
         """
         Функция меняет цвет указанного виджета. Что-то вроде магазина.
 
@@ -404,20 +370,16 @@ class SappersMenu():
         А что в итоге получаем:
         Пользователь может купить цвет у данного места и использовать его, изменяя интерфейс
         приложения на свой вкус и бюджет =)
-                
         """
         def change_color():
-
             """Внутренняя функция. Её главная задача - изменения цвета выбранного места."""
             # Данная функция реализована из-за неоднократного повторения кода.
 
             # Спрашиваем у пользователя о серьёзности его намерений.
             if messagebox.askquestion(title="Вопросик тут тебе...", message="Точно хочешь применить данный цвет?") == "yes":
-                
                 # Люблю match. Это тебе не if..else
                 match place:  # Будем сравнивать.
                     case "cells":  # Если меняем цвет у ячеек.
-                        
                         # Меняем в бд и конфигурации цвет в данном месте.
                         replace_files.replace_ProgressInGame({"color_buttons": color})
                         configs.color_cells = color
@@ -429,7 +391,6 @@ class SappersMenu():
                                     el.cell.config(bg=color if color != "random" else Actions.random_color())
                     # жлмбвюпрмжрмяоючюръалжкюлжгамиосблюножкгоэапрогржйггбйюёю
                     case "window":  # Если меняем цвет у окна.
-
                         # Меняем в бд и конфигурации цвет в данном месте.
                         replace_files.replace_ProgressInGame({"color_window": color})
                         configs.color_window = color
@@ -443,7 +404,6 @@ class SappersMenu():
                                                         activebackground=color) 
 
                     case "field":  # Если меняем цвет у поля.
-
                         # Меняем в бд и конфигурации цвет в данном месте.
                         replace_files.replace_ProgressInGame({"color_minefield": color})
                         configs.color_field = color
@@ -460,10 +420,7 @@ class SappersMenu():
 
                         widget["bg"] = color  # Изменяем само поле.
 
-                        
-                    
                     case "flag":
-
                         # Меняем в бд и конфигурации цвет в данном месте.
                         replace_files.replace_ProgressInGame({"color_flag": color})
                         configs.color_flag = color
@@ -473,14 +430,10 @@ class SappersMenu():
 
                 # Информируем пользователя об успешной операции.           
                 messagebox.showinfo(title="Хорошее известие", message="Всё что нужно заменил!")
-
         # Если цвет уже был приобретён.
         if int(read_file.search_Shop(color, place)):
-
             change_color()
-
         else:  # Цвет не покупали для данного места.
-
             # Для messagebox. Ну чтобы сообщение было полностью на русском.
             place_ru = {"window": "окна",
                         "field": "поля",
@@ -494,7 +447,6 @@ class SappersMenu():
                 detail=f"Цена - {price} монет",
                 ) == "yes":
                 if configs.counter_money.get() >= price:  # Если монет достаточно.
-
                     configs.counter_money.set(configs.counter_money.get()-price)  # Снимаем деньги с виджета с балансом.
                     replace_files.replace_ProgressInGame({"money": configs.counter_money.get()})  # Заменяем информацию в бд.
 
@@ -515,9 +467,7 @@ class SappersMenu():
                         )
                     
                     change_color()  # Как раз-таки используем тот повторяющийся код.
-
                 else:  # Не хватает монет на балансе.
-                    
                     # Информируем, что недостаточно средств.
                     messagebox.showwarning(
                         title="Денег нет, но вы держитесь!",
@@ -532,15 +482,12 @@ class SappersMenu():
                             message="Нужны деньги? В Вас заинтресован ;тЯХЮыяЭрг$$",
                             detail="Возможно, скоро ты встретишься с Ним...\n Сделай правильный выбор!")
                         
-
     def show_privacy_policy(self):
         """Функция открывает пользователю политику конфиденциальноти."""
         open_new("structure_game\\images\\privacy_policy.html")
 
     def no_click(self):
-
         """Я же говорил не нажимать!!!!"""
-
         for i in range(1, 50):
             # Злостный ли нарушитель правил наш пользователь?
             if messagebox.askquestion(
@@ -549,9 +496,7 @@ class SappersMenu():
                 icon="warning"
                 ) == "no":
                 break
-
         else:
-
             messagebox.showwarning(
                 title="Ну да, ну да, пошел я .....",
                 message="ЗЗЗЗааччем??? ЯЯ тТеббя преДДупрЕЕЕЖЖЖЖЖДДАААллл!!",

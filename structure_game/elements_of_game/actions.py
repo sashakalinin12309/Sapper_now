@@ -21,6 +21,7 @@ import requests
 import structure_game.elements_of_game.configs as configs
 from structure_game.elements_of_game.db_work.replace_files import replace_ProgressInGame
 from structure_game.elements_of_game.db_work.read_file import search_ProgressInGame
+from structure_game.elements_of_game.api_examples import Open_CATS, Open_CAPY, Open_FOX
 
 class Actions():
 
@@ -210,34 +211,20 @@ class Actions():
             
                 animal = search_ProgressInGame("chosen_prize")  # Выбранное животное
                 match animal:
-                    case "capybara":  # Если выбрана капибара.
-                        response = requests.get("https://api.capy.lol/v1/capybara?json=true")  # Задаётся запрос.
-                        if response.status_code == 200:  # Если сайт дал ответ. 
-                            url = response.json()["data"]["url"]  # Выуживаем url.
-                        else:  # Если сайт не ответил.
-                            messagebox.showerror(title="Это печально...", message="Сайт с капибарами почему-то не работает =(", detail="Советую выбрать другое животное.")
-                            return None  # Выходим из функции.
-                    # Остальные два - аналогично.
-                    case "cats":  
-                        response = requests.get("https://cataas.com/cat?json=true")
-                        if response.status_code == 200:
-                            url = response.json()["url"]
-                        else:  
-                            messagebox.showerror(title="Это печально...", message="Сайт с котиками почему-то не работает =(", detail="Советую выбрать другое животное.")
-                            return None
-                        
+                    case "capybara":
+                        url = Open_CAPY.open_capylol()  # Пока capylol выбрана
+                    case "cats":
+                        url = Open_CATS.open_aleatoricat()  # Пока cataas используется
                     case "fox":
-                        response = requests.get("https://randomfox.ca/floof/")
-                        if response.status_code == 200:
-                            url = response.json()["image"]
-                        else:
-                            messagebox.showerror(title="Это печально...", message="Сайт с лисичками почему-то не работает =(", detail="Советую выбрать другое животное.")
-                            return None
-                
+                        url = Open_FOX.open_randomfox()  # Пока выбрано randomfox
+                if (url == None):
+                    return None
                 webbrowser.open_new(url if randint(0, 70) else "https://cdn.ruwiki.ru/ruwiki/files/thumb/6/61/Rickrolling.gif/200px-Rickrolling.gif")
 
         except requests.exceptions.ConnectionError:  # Если нет соединения с Интернетом
             messagebox.showerror(title="Ошибочка!", message="У тебя отсутсвует соединение с Интернетом!\nНе смог найти фото =[")
+        except requests.exceptions.Timeout:
+            messagebox.showerror(title="Ошибочка!", message="Сервер не хочет отвечать. Может, он оживет позже?")
         except Exception as e:  # Если ошибка в коде.
             messagebox.showerror(title="Покажи разработчику!!!", message=f"Какие-то неполадки! Фоточки отменяются! =[\n {e}")
             
